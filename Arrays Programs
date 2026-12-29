@@ -1,0 +1,546 @@
+// static array  to print the array elements 
+
+import java.util.*;
+public class ArraysRow1 {
+	public static void main (String[] args) {
+		
+		int[] StudRoll = new int [5];
+		
+		StudRoll[0]=101;
+		StudRoll[1]=102;
+		StudRoll[2]=103;
+		StudRoll[3]=104;
+		StudRoll[4]=105;
+		
+		System.out.println(" My array "+ Arrays.toString(StudRoll));
+		
+		
+		
+	}
+
+}
+
+
+o/p :
+ My array [101, 102, 103, 104, 105]
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+// dynamic array  to print the array elements 
+
+import java.util.*;
+public class ArraysRow1 {
+	public static void main (String[] args) {
+		
+		int [] arr = {1,2,3,4,5};
+		System.out.println( Arrays.toString(arr));
+		// size is icresed and decrsed dyanmmically
+		
+	}
+
+}
+
+o/p:
+[1, 2, 3, 4, 5]
+
+----------------------------------------------------------------------------------------------------------------
+
+ // to print array without pre defined function 
+
+import java.util.*;
+public class ArraysRow1 {
+	public static void main (String[] args) {
+		
+		String[] fruits= {"apple","mango","orange","pinaaple"};
+		
+		for(int i=0;i<=3;i++)
+			//for (int i=0;i<=fruits.length;i++) 
+			{
+			System.out.println(fruits[i]+",");
+		}
+	
+	}
+
+}
+
+o/p:
+apple,
+mango,
+orange,
+pinaaple,
+
+-------------------------------------------------------------------------------------------------------
+
+// to print array by forest loop
+
+import java.util.*;
+public class ArraysRow1 {
+	public static void main (String[] args) {
+		
+		String[] fruits= {"apple","mango","orange","pinaaple"};
+		
+		for(String f : fruits)
+			//for (int i=0;i<=fruits.length;i++) 
+			{
+			System.out.println(f);
+		}
+	
+	}
+
+}
+
+o/p : apple
+mango
+orange
+pinaaple
+
+-------------------------------------------------------------------------------------------------------------------------
+
+// to count even and odd ellemnts 
+
+import java.util.*;
+
+public class ArraysRow1 {
+	public static void main(String[] args) {
+		int[] arr = {15, 20, 55, 67, 50, 26, 98, 63, 22};
+		int even = 0;
+		int odd = 0;
+
+		for (int i = 0; i < arr.length; i++) {
+			if (arr[i] % 2 == 0) {
+				even++;
+			} else {
+				odd++;
+			}
+		}
+
+		System.out.println("Total even elements " + even);
+		System.out.println("Total odd elements " + odd);
+	}
+}
+
+o/p :
+Total even elements 5
+Total odd elements 4
+
+-----------------------------------------------------------------------------------------------------------------------
+
+// to print reverse array elemnt 
+
+import java.util.Arrays;
+
+public class Array02 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		int[] arr= {1,2,3,4,5,6,7,8,9};
+		
+		System.out.println(" input "+Arrays.toString(arr));
+		int start =0;
+		int end=arr.length-1;
+		
+		while(start<end)
+		{
+			int temp=arr[start];
+			arr[start]=arr[end];
+			arr[end]=temp;
+			
+			start++;
+			end--;
+			
+		}
+		System.out.println(" output "+Arrays.toString(arr));
+		
+
+	}
+
+}
+
+o/p:
+input [1, 2, 3, 4, 5, 6, 7, 8, 9]
+ output [9, 8, 7, 6, 5, 4, 3, 2, 1]
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+// to print an  2d array 
+
+import java.util.Arrays;
+
+public class Array02 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+	     int [] [] matrix= {{1,2,3},
+	    		            {3,4,5},
+	    		            {6,7,8}}; // 2d should be crated like this 
+	     
+	     System.out.println("  Input  ");
+	     
+	     print(matrix);
+	     
+	}
+	
+	  
+       static void print(int [] [] matrix)
+       // if we call any method in that then it will crates an ojects
+       {
+    	   for(int [] row : matrix)
+    	   {
+    		   for(int val : row )
+    		   {
+    			   
+    			  System.out.print(val+" ");
+    		   }
+    		   System.out.println();
+    	   }
+       }
+}
+
+o/p :
+ Input  
+1 2 3 
+3 4 5 
+6 7 8 
+
+------------------------------------------------------------------------------------------------------------------------------------------
+
+// transpose of 2d array 
+
+import java.util.Arrays;
+
+public class Array02 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+	     int [] [] matrix= {{1,2,3},
+	    		            {3,4,5},
+	    		            {6,7,8}}; // 2d should be crated like this 
+	     
+	     System.out.println("  Input  ");
+	     
+	     print(matrix);
+	     System.out.println("\n Trasnpose ");
+	     transpose(matrix);
+	     print(matrix);
+	     
+	     
+	}
+	    static void transpose (int [] [] matrix)
+	    {
+	    	int n=matrix.length;
+	    	for(int i=0;i<n;i++)
+	    	{
+	    		for(int j=i;j<n;j++)
+	    		{
+	    			int temp =matrix[i][j];
+	    			matrix[i][j]=matrix[j][i];
+	    			matrix[j][i]=temp;
+	    		}
+	    	}
+	    }
+	
+	  
+       static void print(int [] [] matrix)
+       // if we call any method in that then it will crates an ojects
+       {
+    	   for(int [] row : matrix)
+    	   {
+    		   for(int val : row )
+    		   {
+    			   
+    			  System.out.print(val+" ");
+    		   }
+    		   System.out.println();
+    	   }
+       }
+}
+
+o/p:
+Input  
+1 2 3 
+3 4 5 
+6 7 8 
+
+ Trasnpose 
+1 3 6 
+2 4 7 
+3 5 8 
+
+------------------------------------------------------------------------------------------------------------------------------------
+// to reverse of 2d array 
+
+import java.util.Arrays;
+
+public class Array02 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+	     int [] [] matrix= {{1,2,3},
+	    		            {3,4,5},
+	    		            {6,7,8}}; // 2d should be crated like this 
+	     
+	     System.out.println("  Input  ");
+	     
+	     print(matrix);
+	     System.out.println("\n Reverse ");
+	     reverse(matrix);
+	     print(matrix);
+	     
+	     
+	     
+	     
+	}
+	
+	  static void reverse(int[] [] matrix)
+	  {
+		  int n=matrix.length;
+		  int start=0;
+		  int end=n-1;
+		  
+		  for(int i=0;i<n;i++)
+		  {
+			  while(start<end)
+			  {
+				  int temp=matrix[i][start];
+				  matrix[i][start]=matrix[i][end];
+				  matrix[i][end]=temp;
+				  
+				  start++;
+				  end--;
+				  
+			  }
+		  }
+	  }
+	    static void transpose (int [] [] matrix)
+	    {
+	    	int n=matrix.length;
+	    	for(int i=0;i<n;i++)
+	    	{
+	    		for(int j=i;j<n;j++)
+	    		{
+	    			int temp =matrix[i][j];
+	    			matrix[i][j]=matrix[j][i];
+	    			matrix[j][i]=temp;
+	    		}
+	    	}
+	    }
+	
+	  
+       static void print(int [] [] matrix)
+       // if we call any method in that then it will crates an ojects
+       {
+    	   for(int [] row : matrix)
+    	   {
+    		   for(int val : row )
+    		   {
+    			   
+    			  System.out.print(val+" ");
+    		   }
+    		   System.out.println();
+    	   }
+       }
+}
+
+o/p:
+ Input  
+1 2 3 
+3 4 5 
+6 7 8 
+
+ Reverse 
+3 2 1 
+3 4 5 
+6 7 8 
+
+--------------------------------------------------------------------------------------------------------------------------------------
+
+// samplw test case problem
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Array02 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println(" Enter the size of array ");
+		int n=sc.nextInt();
+		
+		int [] A=new int[n];
+		System.out.println(" \n Enter elements ");
+		for(int i=0;i<n;i++)
+		{
+			System.out.println(" Enter "+(i+1) +" elment : ");
+			A[i]=sc.nextInt();
+			
+		}
+		
+		System.out.println("\n Enter total quieres : ");
+		int q=sc.nextInt();
+		
+		int totalSum =0;
+		
+		for(int j=1;j<=q;j++)
+		{
+			System.out.println(" enter thr type of  : "+j+" query ");
+			int type=sc.nextInt();
+			System.out.println(" Enter starting index : ");
+			int l=sc.nextInt();
+			System.out.println(" Enter ending index : ");
+			int r=sc.nextInt();
+			
+			//replace the A[i] from l to r 
+			if(type==1)
+			{
+				for(int i=l;i<=r;i++)
+				{
+					A[i]=((i-l+1)*A[l]);
+				}
+				
+			}// find the sum of the A[i] from l to r
+			else if(type==2)
+			{
+				int sum=0;
+				for(int i=l;i<=r;i++)
+				{
+					sum=sum+A[i];
+					
+				}
+				totalSum=totalSum+sum;
+			}
+		}
+		System.out.println(" \n Output "+totalSum);
+	}
+}
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+// to replace the char 
+
+
+public class String01 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+         
+
+		System.out.println(replace("BANANA",'A','O'));
+	}
+	static String replace(String str, char oldChar, char newChar)
+	{
+		char []ch = str.toCharArray();
+		for(int i=0;i<ch.length;i++)
+		{
+			if(ch[i]==oldChar) 
+			{
+				ch[i] = newChar;
+			}
+		}
+		return new String(ch);
+		
+	}
+
+}
+
+o/p:
+BONONO
+
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+// to reverse the string
+
+public class String01 {
+
+	public static void main(String[] args) {
+		System.out.println(reverseWords("India Maharashtra Amravati Sipna "));
+	}
+
+	static String reverseWords(String input) {
+		char[] chars = input.toCharArray();
+		int n = chars.length;
+
+		// Step 1: Reverse the entire string
+		reverse(chars, 0, n - 1);
+
+		// Step 2: Reverse each word
+		int start = 0;
+		for (int end = 0; end < n; end++) {
+			if (chars[end] == ' ') {
+				reverse(chars, start, end - 1);
+				start = end + 1;
+			}
+		}
+		reverse(chars, start, n - 1);
+
+		return new String(chars); 
+	}
+
+	static void reverse(char[] chars, int start, int end) {
+		while (start < end) {
+			char temp = chars[start];
+			chars[start] = chars[end];
+			chars[end] = temp;
+
+			start++;
+			end--;
+		}
+	}
+}
+
+o/p:
+ Sipna Amravati Maharashtra India
+
+---------------------------------------------------------------------------------------------------------------------------
+
+//reverse string array
+//input : india maharashtra amravati sipna
+//output : sipna amravati maharashtra india
+import java.util.*;
+public class Array07 {
+
+	public static void main(String[] args) 
+	{
+		System.out.println(reverseWords("India Maharashtra Amravati Sipna"));
+	}
+	static String reverseWords(String input)
+	{
+		char[] chars = input.toCharArray();
+		int n = chars.length;
+		
+		//Step 1 : Reverse the entire String
+		reverse(chars,0,n-1);
+		
+		//Step 2 : Reverse each word
+		
+		return new String(chars);
+	}
+	static void reverse(char[] chars,int start,int end)
+	{
+		while(start<end)
+		{
+			char temp = chars[start];
+			chars[start] = chars[end];
+			chars[end] = temp;
+			
+			start++;
+			end--;
+		}
+	}
+
+}
+
+o/p:
+anpiS itavarmA arthsarahaM aidnI
+
+----------------------------------------------------------------------------------------------------------
+
+
